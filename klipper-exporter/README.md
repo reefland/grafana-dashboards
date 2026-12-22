@@ -25,16 +25,13 @@ params:
     - job_queue
     - printer_objects
     - history
+    # Enable if you have Snapmaker U1 top cover installed
+    # - snapmaker_purifier
 ```
 
 ### Top Cover / Purifier (optional)
 
-The Snapmaker U1 top cover adds a `[purifier]` Klipper object. The Top Cover / Purifier panels use the exporter's [`snapmaker_purifier`](https://github.com/scross01/prometheus-klipper-exporter/blob/main/docs/metrics/snapmaker-purifier.md) module, available in prometheus-klipper-exporter v0.18.0 and later. Add it to the `modules` list:
-
-```yaml
-modules:
-  - snapmaker_purifier
-```
+The Snapmaker U1 top cover adds a `[purifier]` Klipper object. The Top Cover / Purifier panels use the exporter's [`snapmaker_purifier`](https://github.com/scross01/prometheus-klipper-exporter/blob/main/docs/metrics/snapmaker-purifier.md) module, available in prometheus-klipper-exporter v0.18.0 and later.
 
 Without the module or the top cover, those panels show "No data" and the rest of the dashboard still works.
 
