@@ -355,7 +355,7 @@
       "id": 4,
       "type": "timeseries",
       "title": "Extruders",
-      "description": "Temperature of every toolhead. Target and heater power are shown only for toolheads that are heating.",
+      "description": "Temperature of every toolhead, with the target shown only for toolheads that are heating. The part fan is the `fan` object, which follows the active toolhead's part cooling fan on the U1.",
       "gridPos": {
         "x": 0,
         "y": 6,
@@ -373,7 +373,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sort_by_label(label_replace(label_replace(klipper_extruders_temperature{job=\"$job\", instance=\"$instance\"}, \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
+          "expr": "sort_by_label(label_replace(label_replace(max without (pod) (klipper_extruders_temperature{job=\"$job\", instance=\"$instance\"}), \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
           "editorMode": "code",
           "legendFormat": "{{tool}}",
           "range": true,
@@ -385,7 +385,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sort_by_label(label_replace(label_replace(klipper_extruders_target{job=\"$job\", instance=\"$instance\"} > 0, \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
+          "expr": "sort_by_label(label_replace(label_replace(max without (pod) (klipper_extruders_target{job=\"$job\", instance=\"$instance\"} > 0), \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
           "editorMode": "code",
           "legendFormat": "{{tool}} target",
           "range": true,
@@ -397,21 +397,9 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sort_by_label(label_replace(label_replace(klipper_extruders_power{job=\"$job\", instance=\"$instance\"} > 0, \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
+          "expr": "max without (pod) (klipper_fan_speed{job=\"$job\", instance=\"$instance\"})",
           "editorMode": "code",
-          "legendFormat": "{{tool}} power",
-          "range": true,
-          "instant": false
-        },
-        {
-          "refId": "D",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "klipper_fan_speed{job=\"$job\", instance=\"$instance\"}",
-          "editorMode": "code",
-          "legendFormat": "fan speed",
+          "legendFormat": "part fan (active tool)",
           "range": true,
           "instant": false
         }
@@ -553,8 +541,8 @@
           },
           {
             "matcher": {
-              "id": "byRegex",
-              "options": ".* target$"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
@@ -575,44 +563,8 @@
           },
           {
             "matcher": {
-              "id": "byRegex",
-              "options": ".* power$"
-            },
-            "properties": [
-              {
-                "id": "custom.axisPlacement",
-                "value": "right"
-              },
-              {
-                "id": "unit",
-                "value": "percentunit"
-              },
-              {
-                "id": "min",
-                "value": 0
-              },
-              {
-                "id": "max",
-                "value": 1
-              },
-              {
-                "id": "custom.drawStyle",
-                "value": "bars"
-              },
-              {
-                "id": "custom.fillOpacity",
-                "value": 40
-              },
-              {
-                "id": "custom.lineWidth",
-                "value": 0
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "fan speed"
+              "id": "byFrameRefID",
+              "options": "C"
             },
             "properties": [
               {
@@ -872,7 +824,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sort_by_label(label_replace(label_replace(klipper_extruders_temperature{job=\"$job\", instance=\"$instance\"} * on(extruder) group_left klipper_toolhead_active_extruder_info{job=\"$job\", instance=\"$instance\"}, \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
+          "expr": "sort_by_label(label_replace(label_replace(max without (pod) (klipper_extruders_temperature{job=\"$job\", instance=\"$instance\"} * on(extruder) group_left max without (pod) (klipper_toolhead_active_extruder_info{job=\"$job\", instance=\"$instance\"})), \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
           "editorMode": "code",
           "legendFormat": "{{tool}}",
           "range": false,
@@ -1113,7 +1065,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sort_by_label(klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}, \"channel\")",
+          "expr": "sort_by_label(max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}), \"channel\")",
           "editorMode": "code",
           "legendFormat": "T{{channel}}",
           "range": false,
