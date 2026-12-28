@@ -1111,9 +1111,9 @@
             {
               "options": {
                 "0": {
-                  "color": "gray",
+                  "color": "rgba(128, 128, 128, 0.15)",
                   "index": 0,
-                  "text": "Empty"
+                  "text": "\u25a8 Empty \u25a8"
                 },
                 "1": {
                   "index": 1,
