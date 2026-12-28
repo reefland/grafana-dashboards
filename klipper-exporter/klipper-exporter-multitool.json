@@ -1047,7 +1047,7 @@
       "id": 51,
       "type": "stat",
       "title": "Filament Sensors",
-      "description": "Filament presence at each feeder channel, with the configured material for loaded channels (snapmaker_filament_feed module). The filament motion sensors report detected on empty channels, so they are not used here.",
+      "description": "Filament presence at each feeder channel, with the configured material and spool color for loaded channels (snapmaker_filament_feed module). The filament motion sensors report detected on empty channels, so they are not used here.",
       "gridPos": {
         "x": 16,
         "y": 14,
@@ -1065,11 +1065,24 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sort_by_label((max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}) == 1) * on(channel) group_left(vendor, material, sub_type, color) max without (pod) (klipper_snapmaker_filament_feed_filament_info{job=\"$job\", instance=\"$instance\"}) or on(channel) max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}), \"channel\")",
+          "expr": "sort_by_label(label_replace(label_join(label_replace((max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}) == 1) * on(channel) group_left(vendor, material, sub_type, color) max without (pod) (klipper_snapmaker_filament_feed_filament_info{job=\"$job\", instance=\"$instance\"}) or on(channel) max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}), \"t\", \"T$1\", \"channel\", \"(.*)\"), \"tile\", \" \", \"t\", \"material\", \"sub_type\"), \"tile\", \"$1\", \"tile\", \"(.*?) *\"), \"channel\")",
           "editorMode": "code",
-          "legendFormat": "T{{channel}} {{material}} {{sub_type}}",
+          "legendFormat": "{{tile}}",
           "range": false,
           "instant": true
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "max by (tile, hexcolor) (label_replace(label_replace(label_join(label_replace((max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}) == 1) * on(channel) group_left(vendor, material, sub_type, color) max without (pod) (klipper_snapmaker_filament_feed_filament_info{job=\"$job\", instance=\"$instance\"}), \"t\", \"T$1\", \"channel\", \"(.*)\"), \"tile\", \" \", \"t\", \"material\", \"sub_type\"), \"tile\", \"$1\", \"tile\", \"(.*?) *\"), \"hexcolor\", \"#$1\", \"color\", \"(.*)\"))",
+          "editorMode": "code",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "format": "table"
         }
       ],
       "options": {
@@ -1103,7 +1116,6 @@
                   "text": "Empty"
                 },
                 "1": {
-                  "color": "green",
                   "index": 1,
                   "text": "Loaded"
                 }
@@ -1127,7 +1139,25 @@
         },
         "overrides": []
       },
-      "links": []
+      "links": [],
+      "transformations": [
+        {
+          "id": "configFromData",
+          "options": {
+            "configRefId": "B",
+            "applyTo": {
+              "id": "dynamic_field_name",
+              "options": "tile"
+            },
+            "mappings": [
+              {
+                "fieldName": "hexcolor",
+                "handlerKey": "color"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": 54,
