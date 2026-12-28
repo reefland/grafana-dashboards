@@ -355,7 +355,7 @@
       "id": 4,
       "type": "timeseries",
       "title": "Extruders",
-      "description": "Temperature of every toolhead, with the target shown only for toolheads that are heating. The part fan is the `fan` object, which follows the active toolhead's part cooling fan on the U1.",
+      "description": "Temperature of every toolhead, with the target shown for toolheads that heated during the time range. The part fan is the `fan` object, which follows the active toolhead's part cooling fan on the U1.",
       "gridPos": {
         "x": 0,
         "y": 6,
@@ -385,7 +385,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sort_by_label(label_replace(label_replace(max without (pod) (klipper_extruders_target{job=\"$job\", instance=\"$instance\"} > 0), \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
+          "expr": "sort_by_label(label_replace(label_replace(max without (pod) (klipper_extruders_target{job=\"$job\", instance=\"$instance\"} and on(extruder) (max without (pod) (max_over_time(klipper_extruders_target{job=\"$job\", instance=\"$instance\"}[$__range])) > 0)), \"tool\", \"T0\", \"extruder\", \"extruder\"), \"tool\", \"T$1\", \"extruder\", \"extruder([1-9][0-9]*)\"), \"tool\")",
           "editorMode": "code",
           "legendFormat": "{{tool}} target",
           "range": true,
