@@ -1065,9 +1065,9 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "sort_by_label(label_replace(label_join(label_replace((max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}) == 1) * on(channel) group_left(vendor, material, sub_type, color) max without (pod) (klipper_snapmaker_filament_feed_filament_info{job=\"$job\", instance=\"$instance\"}) or on(channel) max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}), \"t\", \"T$1\", \"channel\", \"(.*)\"), \"tile\", \" \", \"t\", \"material\", \"sub_type\"), \"tile\", \"$1\", \"tile\", \"(.*?) *\"), \"channel\")",
+          "expr": "sort_by_label(label_join(label_replace(label_replace(label_join(label_replace((max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}) == 1) * on(channel) group_left(vendor, material, sub_type, color) max without (pod) (klipper_snapmaker_filament_feed_filament_info{job=\"$job\", instance=\"$instance\"}) or on(channel) max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}), \"t\", \"T$1\", \"channel\", \"(.*)\"), \"tile\", \" \", \"t\", \"material\", \"sub_type\"), \"tile\", \"$1\", \"tile\", \"(.*?) *\") == 1, \"status\", \"Loaded\", \"\", \"\") or label_replace(label_replace(label_join(label_replace((max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}) == 1) * on(channel) group_left(vendor, material, sub_type, color) max without (pod) (klipper_snapmaker_filament_feed_filament_info{job=\"$job\", instance=\"$instance\"}) or on(channel) max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}), \"t\", \"T$1\", \"channel\", \"(.*)\"), \"tile\", \" \", \"t\", \"material\", \"sub_type\"), \"tile\", \"$1\", \"tile\", \"(.*?) *\") == 0, \"status\", \"\u25a8 Empty \u25a8\", \"\", \"\"), \"display\", \" \u00b7 \", \"tile\", \"status\"), \"channel\")",
           "editorMode": "code",
-          "legendFormat": "{{tile}}",
+          "legendFormat": "{{display}}",
           "range": false,
           "instant": true
         },
@@ -1077,7 +1077,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "max by (tile, hexcolor) (label_replace(label_replace(label_join(label_replace((max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}) == 1) * on(channel) group_left(vendor, material, sub_type, color) max without (pod) (klipper_snapmaker_filament_feed_filament_info{job=\"$job\", instance=\"$instance\"}), \"t\", \"T$1\", \"channel\", \"(.*)\"), \"tile\", \" \", \"t\", \"material\", \"sub_type\"), \"tile\", \"$1\", \"tile\", \"(.*?) *\"), \"hexcolor\", \"#$1\", \"color\", \"(.*)\"))",
+          "expr": "max by (display, hexcolor) (label_replace(label_join(label_replace(label_replace(label_join(label_replace((max without (pod) (klipper_snapmaker_filament_feed_filament_detected{job=\"$job\", instance=\"$instance\"}) == 1) * on(channel) group_left(vendor, material, sub_type, color) max without (pod) (klipper_snapmaker_filament_feed_filament_info{job=\"$job\", instance=\"$instance\"}), \"t\", \"T$1\", \"channel\", \"(.*)\"), \"tile\", \" \", \"t\", \"material\", \"sub_type\"), \"tile\", \"$1\", \"tile\", \"(.*?) *\"), \"status\", \"Loaded\", \"\", \"\"), \"display\", \" \u00b7 \", \"tile\", \"status\"), \"hexcolor\", \"#$1\", \"color\", \"(.*)\"))",
           "editorMode": "code",
           "legendFormat": "",
           "range": false,
@@ -1099,7 +1099,7 @@
           "values": false
         },
         "showPercentChange": false,
-        "textMode": "value_and_name",
+        "textMode": "name",
         "wideLayout": true
       },
       "fieldConfig": {
@@ -1147,7 +1147,7 @@
             "configRefId": "B",
             "applyTo": {
               "id": "dynamic_field_name",
-              "options": "tile"
+              "options": "display"
             },
             "mappings": [
               {
