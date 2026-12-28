@@ -481,7 +481,7 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegex",
+              "id": "byRegexp",
               "options": "^T0( .*)?$"
             },
             "properties": [
@@ -496,7 +496,7 @@
           },
           {
             "matcher": {
-              "id": "byRegex",
+              "id": "byRegexp",
               "options": "^T1( .*)?$"
             },
             "properties": [
@@ -511,7 +511,7 @@
           },
           {
             "matcher": {
-              "id": "byRegex",
+              "id": "byRegexp",
               "options": "^T2( .*)?$"
             },
             "properties": [
@@ -526,7 +526,7 @@
           },
           {
             "matcher": {
-              "id": "byRegex",
+              "id": "byRegexp",
               "options": "^T3( .*)?$"
             },
             "properties": [
